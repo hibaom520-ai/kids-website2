@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>لوحة المتصدرين — نجوم التعلم 🏆</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --space-darkest:#0d0022;--space-dark:#1a0040;--space-mid:#2d006a;--space-bright:#6b21c8;
+  --yellow:#FFD700;--orange:#FF7A00;--pink:#FF3D8E;--cyan:#00D4FF;
+  --green:#00E676;--mint:#1DE9B6;--red:#FF4757;--indigo:#5352ED;--purple:#A855F7;
+  --white:#fff;--r-full:9999px;--r-xl:32px;--r-lg:24px;--r:18px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:var(--space-dark);color:#fff;min-height:100vh;}
+
+/* Header */
+.lb-header-bar{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(20px);
+  background:rgba(13,0,34,.95);
+  border-bottom:1px solid rgba(255,255,255,.08);
+  padding:16px;display:flex;align-items:center;gap:12px;
+}
+.lb-back-btn{
+  width:42px;height:42px;border-radius:12px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  color:#fff;font-size:17px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.lb-back-btn:hover{background:rgba(255,255,255,.15);}
+.lb-title-main{
+  font-family:'Baloo Bhaijaan 2',cursive;
+  font-size:20px;font-weight:900;flex:1;
+}
+
+/* Main Container */
+.lb-container{
+  max-width:600px;margin:0 auto;padding:20px 16px 100px;
+}
+
+/* Hero Section */
+.lb-hero{
+  background:linear-gradient(135deg,rgba(83,82,237,.7),rgba(168,85,247,.6));
+  border:1.5px solid rgba(255,255,255,.12);
+  border-radius:var(--r-xl);padding:24px 20px;
+  margin-bottom:20px;text-align:center;
+  box-shadow:0 0 50px rgba(83,82,237,.3);
+  position:relative;overflow:hidden;
+}
+.lb-hero-icon{font-size:64px;display:block;margin-bottom:10px;animation:float 4s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0)rotate(-3deg)}50%{transform:translateY(-10px)rotate(3deg)}}
+.lb-hero-title{
+  font-family:'Baloo Bhaijaan 2',cursive;
+  font-size:24px;font-weight:900;margin-bottom:6px;
+}
+.lb-hero-sub{font-size:13px;color:rgba(255,255,255,.7);}
+
+/* Toggle Buttons */
+.lb-toggle-wrap{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--r-xl);padding:6px;
+  margin-bottom:20px;display:flex;gap:4px;
+}
+.lb-toggle-btn{
+  flex:1;padding:12px;border:none;
+  background:transparent;border-radius:var(--r-lg);
+  font-family:'Baloo Bhaijaan 2',cursive;
+  font-size:14px;font-weight:800;
+  color:rgba(255,255,255,.5);
+  cursor:pointer;transition:all .3s;
+}
+.lb-toggle-btn.active{
+  background:var(--yellow);color:#1a1a2e;
+  box-shadow:0 4px 12px rgba(255,215,0,.3);
+}
+
+/* Star of Period */
+.star-of-period{
+  background:linear-gradient(135deg,rgba(255,215,0,.2),rgba(255,122,0,.2));
+  border:2px solid rgba(255,215,0,.4);
+  border-radius:var(--r-xl);padding:20px;
+  margin-bottom:20px;text-align:center;
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.02)}}
+.star-badge-icon{font-size:48px;margin-bottom:8px;}
+.star-badge-title{
+  font-family:'Baloo Bhaijaan 2',cursive;
+  font-size:16px;font-weight:900;color:var(--yellow);
+}
+.star-badge-name{font-size:18px;font-weight:800;margin:6px 0;}
+.star-badge-points{font-size:13px;color:rgba(255,255,255,.7);}
+
+/* Leaderboard List */
+.lb-list{
+  display:flex;flex-direction:column;gap:10px;
+}
+.lb-item{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 16px;
+  background:rgba(255,255,255,.06);
+  border-radius:var(--r-lg);
+  transition:all .3s;
+  border:2px solid transparent;
+}
+.lb-item:hover{
+  background:rgba(255,255,255,.1);
+  transform:translateX(-4px);
+}
+.lb-item.current{
+  border-color:var(--yellow);
+  background:rgba(255,215,0,.1);
+}
+.lb-rank{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo Bhaijaan 2',cursive;
+  font-size:15px;font-weight:900;flex-shrink:0;
+}
+.lb-rank.gold{background:linear-gradient(135deg,#FFD700,#FFA500);color:#1a1a2e;}
+.lb-rank.silver{background:linear-gradient(135deg,#C0C0C0,#A9A9A9);color:#1a1a2e;}
+.lb-rank.bronze{background:linear-gradient(135deg,#CD7F32,#8B4513);color:#fff;}
+.lb-rank.other{background:rgba(255,255,255,.15);color:rgba(255,255,255,.7);}
+.lb-avatar{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;background:rgba(255,255,255,.1);flex-shrink:0;
+}
+.lb-info{flex:1;min-width:0;}
+.lb-name{
+  font-family:'Baloo Bhaijaan 2',cursive;
+  font-size:15px;font-weight:800;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.lb-xp{font-size:12px;color:rgba(255,255,255,.5);margin-top:2px;}
+.lb-score{
+  font-family:'Baloo Bhaijaan 2',cursive;
+  font-size:16px;font-weight:900;color:var(--yellow);
+  white-space:nowrap;
+}
+
+/* Empty State */
+.lb-empty{
+  text-align:center;padding:40px 20px;
+  color:rgba(255,255,255,.5);font-size:14px;
+}
+
+/* Bottom Info */
+.lb-footer{
+  margin-top:24px;padding:16px;
+  background:rgba(255,255,255,.05);
+  border-radius:var(--r-lg);
+  text-align:center;font-size:12px;
+  color:rgba(255,255,255,.4);
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="lb-header-bar">
+  <button class="lb-back-btn" onclick="goBack()">
+    <i class="fas fa-arrow-right"></i>
+  </button>
+  <div class="lb-title-main">🏆 لوحة المتصدرين</div>
+</div>
+
+<!-- Main Content -->
+<div class="lb-container">
+  
+  <!-- Hero -->
+  <div class="lb-hero">
+    <span class="lb-hero-icon">🌟</span>
+    <div class="lb-hero-title">الأبطال المتصدرون</div>
+    <div class="lb-hero-sub">شاهد من يتصدر القائمة هذا الأسبوع!</div>
+  </div>
+
+  <!-- Toggle -->
+  <div class="lb-toggle-wrap">
+    <button class="lb-toggle-btn active" onclick="switchTab('weekly',this)">📅 أسبوعي</button>
+    <button class="lb-toggle-btn" onclick="switchTab('daily',this)">🌞 يومي</button>
+  </div>
+
+  <!-- Star of Period -->
+  <div class="star-of-period" id="starOfPeriod">
+    <div class="star-badge-icon">👑</div>
+    <div class="star-badge-title" id="starTitle">نجم الأسبوع</div>
+    <div class="star-badge-name" id="starName">--</div>
+    <div class="star-badge-points" id="starPoints">-- نقطة</div>
+  </div>
+
+  <!-- Leaderboard List -->
+  <div class="lb-list" id="lbList"></div>
+
+  <!-- Footer -->
+  <div class="lb-footer">
+    🎯 استمر في التعلم لتتصدر القائمة!
+  </div>
+
+</div>
+
+<script>
+/* ========== FAKE USERS ========== */
+const FAKE_USERS = [
+  { id: 'fake1', name: 'أحمد محمد', avatar: '🦁', points: { daily: 45, weekly: 280 } },
+  { id: 'fake2', name: 'فاطمة علي', avatar: '🦄', points: { daily: 38, weekly: 265 } },
+  { id: 'fake3', name: 'محمد خالد', avatar: '🐯', points: { daily: 52, weekly: 310 } },
+  { id: 'fake4', name: 'سارة أحمد', avatar: '🦋', points: { daily: 41, weekly: 245 } },
+  { id: 'fake5', name: 'عمر يوسف', avatar: '🦊', points: { daily: 35, weekly: 220 } },
+  { id: 'fake6', name: 'ليلى حسن', avatar: '🐰', points: { daily: 48, weekly: 295 } },
+  { id: 'fake7', name: 'خالد إبراهيم', avatar: '🐼', points: { daily: 33, weekly: 198 } },
+  { id: 'fake8', name: 'نورة سعيد', avatar: '🐨', points: { daily: 44, weekly: 275 } },
+];
+
+/* ========== STATE ========== */
+let currentChild = { name: 'نور', avatar: '🧑‍', points: 150, id: 'child1' };
+let currentTab = 'weekly';
+
+/* ========== UTILS ========== */
+function safeJSON(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }
+
+/* ========== LEADERBOARD LOGIC ========== */
+const LeaderboardSystem = {
+  getCurrentWeek() { 
+    const now = new Date(); 
+    const start = new Date(now.getFullYear(), 0, 1); 
+    const diff = now - start + (start.getTimezoneOffset() - now.getTimezoneOffset()) * 60 * 1000; 
+    return Math.floor(diff / (1000 * 60 * 60 * 24 * 7)); 
+  },
+  
+  getCurrentDay() { 
+    return new Date().toISOString().split('T')[0]; 
+  },
+  
+  getAllUsers(type = 'weekly') {
+    // Combine fake users with real child
+    let allUsers = FAKE_USERS.map(u => ({
+      childId: u.id,
+      childName: u.name,
+      xp: u.points[type],
+      avatar: u.avatar,
+      isReal: false
+    }));
+    
+    // Add current child
+    allUsers.push({
+      childId: currentChild.id,
+      childName: currentChild.name,
+      xp: currentChild.points,
+      avatar: currentChild.avatar,
+      isReal: true
+    });
+    
+    // Sort by points
+    allUsers.sort((a, b) => b.xp - a.xp);
+    return allUsers;
+  },
+  
+  getStarOfPeriod(type = 'weekly') {
+    const users = this.getAllUsers(type);
+    return users[0] || null;
+  },
+  
+  display(type = 'weekly') {
+    const list = document.getElementById('lbList');
+    const starBadge = document.getElementById('starOfPeriod');
+    const starTitle = document.getElementById('starTitle');
+    const starName = document.getElementById('starName');
+    const starPoints = document.getElementById('starPoints');
+    
+    // Update star badge
+    const star = this.getStarOfPeriod(type);
+    if (star && starBadge) {
+      starTitle.textContent = type === 'weekly' ? 'نجم الأسبوع 👑' : 'نجم اليوم ⭐';
+      starName.textContent = star.childName + (star.isReal ? ' (أنت!)' : '');
+      starPoints.textContent = `${star.xp} نقطة`;
+    }
+    
+    const leaderboard = this.getAllUsers(type);
+    
+    if (leaderboard.length === 0) { 
+      list.innerHTML = '<div class="lb-empty">🌟 كن أول من يتصدر القائمة!</div>'; 
+      return; 
+    }
+    
+    list.innerHTML = leaderboard.slice(0, 10).map((entry, index) => {
+      const rank = index + 1;
+      let rankClass = 'other';
+      let rankIcon = rank;
+      
+      if (rank === 1) { rankClass = 'gold'; rankIcon = '🥇'; }
+      else if (rank === 2) { rankClass = 'silver'; rankIcon = '🥈'; }
+      else if (rank === 3) { rankClass = 'bronze'; rankIcon = '🥉'; }
+      
+      const isCurrent = entry.isReal;
+      
+      return `
+        <div class="lb-item ${isCurrent ? 'current' : ''}">
+          <div class="lb-rank ${rankClass}">${rankIcon}</div>
+          <div class="lb-avatar">${entry.avatar || '🧑‍'}</div>
+          <div class="lb-info">
+            <div class="lb-name">${entry.childName}${isCurrent ? ' (أنت)' : ''}</div>
+            <div class="lb-xp">${type === 'weekly' ? 'هذا الأسبوع' : 'اليوم'}</div>
+          </div>
+          <div class="lb-score">${entry.xp} ⭐</div>
+        </div>
+      `;
+    }).join('');
+  }
+};
+
+/* ========== FUNCTIONS ========== */
+function switchTab(type, btn) {
+  currentTab = type;
+  document.querySelectorAll('.lb-toggle-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  LeaderboardSystem.display(type);
+}
+
+function goBack() {
+  // Try to go back, or redirect to dashboard
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = 'dashboard.html';
+  }
+}
+
+/* ========== INIT ========== */
+window.addEventListener('DOMContentLoaded', () => {
+  // Load child data from localStorage
+  const session = safeJSON('kidsAppSession');
+  if (session && session.type === 'child') {
+    currentChild.name = session.name;
+    currentChild.avatar = session.avatar || '🧑‍';
+    currentChild.id = session.id;
+    
+    // Load points from levelState
+    const levelState = safeJSON(`levelState_${currentChild.id}`);
+    if (levelState) {
+      currentChild.points = levelState.points || 0;
+    }
+  }
+  
+  LeaderboardSystem.display('weekly');
+});
+</script>
+
+</body>
+</html>
